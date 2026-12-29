@@ -184,7 +184,24 @@ def main():
         }
         try:
             res = upload_version(token, meta, jar_path)
-            print(f"OK: {version_number} -> {res.get('id')} ({','.join(game_versions)})")
+            vid = res.get("id")
+            if vid:
+                try:
+                    env_req = urllib.request.Request(
+                        f"https://api.modrinth.com/v3/version/{vid}",
+                        data=json.dumps({"environment": "client_only"}).encode("utf-8"),
+                        headers={
+                            "User-Agent": USER_AGENT,
+                            "Authorization": token,
+                            "Content-Type": "application/json",
+                        },
+                        method="PATCH",
+                    )
+                    with urllib.request.urlopen(env_req, timeout=30):
+                        pass
+                except Exception as env_err:
+                    print(f"WARN: failed setting client_only on {vid}: {env_err}")
+            print(f"OK: {version_number} -> {vid} ({','.join(game_versions)}, client_only)")
             uploaded += 1
         except urllib.error.HTTPError as e:
             err_body = e.read().decode("utf-8", errors="replace")
