@@ -1,0 +1,34 @@
+{
+  "schemaVersion": 1,
+  "id": "lazyloader",
+  "version": "${version}",
+  "name": "LazyLoader",
+  "description": "Instant language switching, pinned languages, quick toggle hotkey, drag-and-drop resource packs & servers, smart pack reload, skip incompatible pack warnings, and 1-click resource pack presets.",
+  "authors": [
+    "AnarchByte0"
+  ],
+  "contact": {
+    "sources": "https://github.com/AnarchByte0/LazyLoader",
+    "issues": "https://github.com/AnarchByte0/LazyLoader/issues"
+  },
+  "license": "MIT",
+  "icon": "assets/lazyloader/icon.png",
+  "environment": "client",
+  "entrypoints": {
+    "client": [
+      "dev.lazyloader.fabric.LazyLoaderFabric"
+    ],
+    "modmenu": [
+      "dev.lazyloader.fabric.ModMenuCompat"
+    ]
+  },
+  "mixins": [
+    "lazyloader.mixins.json"
+  ],
+  "depends": {
+    "fabricloader": ">=0.20.1",
+    "minecraft": "~26.4",
+    "java": ">=25",
+    "fabric-api": "*"
+  }
+}

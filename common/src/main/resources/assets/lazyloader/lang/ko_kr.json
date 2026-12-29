@@ -1,0 +1,27 @@
+{
+  "key.category.lazyloader.general": "LazyLoader",
+  "key.lazyloader.quick_language_toggle": "빠른 언어 전환",
+  "key.lazyloader.open_config": "LazyLoader 설정 열기",
+
+  "lazyloader.toast.lang_switched": "언어: %s (%s ms)",
+
+  "lazyloader.packs.presets": "프리셋",
+  "lazyloader.presets.title": "리소스 팩 프리셋",
+  "lazyloader.presets.name_hint": "프리셋 이름 (예: PvP)...",
+  "lazyloader.presets.save": "현재 저장",
+  "lazyloader.presets.apply": "적용",
+  "lazyloader.presets.empty": "저장된 프리셋이 없습니다. 위에서 현재 구성을 저장하세요.",
+
+  "lazyloader.config.title": "LazyLoader 설정",
+  "lazyloader.config.instant_language_reload": "즉시 언어 전환",
+  "lazyloader.config.pinned_languages": "고정된 언어",
+  "lazyloader.config.quick_toggle": "언어 단축키",
+  "lazyloader.config.quick_toggle_toast": "액션바 알림",
+  "lazyloader.config.draggable_packs": "팩 드래그 앤 드롭",
+  "lazyloader.config.draggable_servers": "서버 드래그 앤 드롭",
+  "lazyloader.config.smart_pack_reload": "스마트 리로드",
+  "lazyloader.config.skip_pack_warning": "경고 건너뛰기",
+  "lazyloader.config.pack_presets": "리소스 팩 프리셋",
+  "lazyloader.config.primary_lang": "기본 언어",
+  "lazyloader.config.secondary_lang": "보조 언어"
+}

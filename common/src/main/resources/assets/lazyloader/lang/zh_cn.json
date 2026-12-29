@@ -1,0 +1,27 @@
+{
+  "key.category.lazyloader.general": "LazyLoader",
+  "key.lazyloader.quick_language_toggle": "快速切换语言",
+  "key.lazyloader.open_config": "打开 LazyLoader 设置",
+
+  "lazyloader.toast.lang_switched": "语言：%s (%s 毫秒)",
+
+  "lazyloader.packs.presets": "预设",
+  "lazyloader.presets.title": "资源包预设",
+  "lazyloader.presets.name_hint": "预设名称（如 PvP）...",
+  "lazyloader.presets.save": "保存当前",
+  "lazyloader.presets.apply": "应用",
+  "lazyloader.presets.empty": "暂无保存的预设，可在上方保存当前资源包组合。",
+
+  "lazyloader.config.title": "LazyLoader 设置",
+  "lazyloader.config.instant_language_reload": "瞬时切换语言",
+  "lazyloader.config.pinned_languages": "置顶语言",
+  "lazyloader.config.quick_toggle": "语言快捷键",
+  "lazyloader.config.quick_toggle_toast": "操作栏提示",
+  "lazyloader.config.draggable_packs": "拖拽资源包",
+  "lazyloader.config.draggable_servers": "拖拽服务器",
+  "lazyloader.config.smart_pack_reload": "智能重载",
+  "lazyloader.config.skip_pack_warning": "跳过警告",
+  "lazyloader.config.pack_presets": "资源包预设",
+  "lazyloader.config.primary_lang": "主语言",
+  "lazyloader.config.secondary_lang": "副语言"
+}

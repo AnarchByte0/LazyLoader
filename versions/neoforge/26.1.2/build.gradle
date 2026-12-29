@@ -1,0 +1,63 @@
+plugins {
+    id 'java-library'
+    id 'net.neoforged.moddev' version "${moddev_version}"
+}
+
+version = project.mod_version
+group = project.maven_group
+
+base {
+    archivesName = project.archives_base_name
+}
+
+sourceSets {
+    main {
+        java.srcDir '../../../common/src/main/java'
+        java.srcDir "../../../compat/${project.screen_compat}/src/main/java"
+        java.srcDir "../../../compat/${project.gui_compat}/src/main/java"
+        java.srcDir '../../../neoforge/src/main/java'
+        resources.srcDir '../../../common/src/main/resources'
+        resources.srcDir '../../../neoforge/src/main/resources'
+    }
+}
+
+java {
+    toolchain.languageVersion = JavaLanguageVersion.of(25)
+    withSourcesJar()
+}
+
+neoForge {
+    version = project.neoforge_version
+
+    mods {
+        lazyloader {
+            sourceSet sourceSets.main
+        }
+    }
+}
+
+tasks.withType(JavaCompile).configureEach {
+    options.release = 25
+    options.encoding = 'UTF-8'
+}
+
+processResources {
+    inputs.property 'version', project.version
+    inputs.property 'minecraft_version_range', project.minecraft_version_range
+    inputs.property 'neoforge_version_range', project.neoforge_version_range
+    duplicatesStrategy = DuplicatesStrategy.EXCLUDE
+
+    filesMatching('META-INF/neoforge.mods.toml') {
+        expand(
+            'version': project.version,
+            'minecraft_version_range': project.minecraft_version_range,
+            'neoforge_version_range': project.neoforge_version_range
+        )
+    }
+}
+
+jar {
+    from('../../../LICENSE') {
+        rename { "LICENSE_lazyloader" }
+    }
+}

@@ -1,0 +1,223 @@
+name: CI
+
+on:
+  pull_request:
+  push:
+    branches:
+      - main
+    tags:
+      - 'v*'
+  workflow_dispatch:
+    inputs:
+      version:
+        description: 'Build target (all or a specific version)'
+        required: true
+        type: choice
+        default: all
+        options:
+          - all
+          - fabric-26.4.1
+          - fabric-26.3
+          - fabric-26.2
+          - fabric-26.1.2
+          - neoforge-26.4.1
+          - neoforge-26.3
+          - neoforge-26.2
+          - neoforge-26.1.2
+      release_tag:
+        description: 'Optional release tag (e.g. v1.0.0) to publish a GitHub Release'
+        required: false
+        type: string
+        default: ''
+
+permissions:
+  contents: read
+
+jobs:
+  prepare:
+    runs-on: ubuntu-latest
+    outputs:
+      matrix: ${{ steps.set-matrix.outputs.matrix }}
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v6
+
+      - name: Verify base version consistency
+        run: python3 scripts/bump_version.py --check
+
+      - name: Compute build matrix
+        id: set-matrix
+        env:
+          EVENT_NAME: ${{ github.event_name }}
+          SELECTED: ${{ inputs.version }}
+        run: |
+          ALL_TARGETS='[
+            {"name":"fabric-26.4.1","dir":"versions/fabric/26.4.1","java":"25"},
+            {"name":"fabric-26.3","dir":"versions/fabric/26.3","java":"25"},
+            {"name":"fabric-26.2","dir":"versions/fabric/26.2","java":"25"},
+            {"name":"fabric-26.1.2","dir":"versions/fabric/26.1.2","java":"25"},
+            {"name":"neoforge-26.4.1","dir":"versions/neoforge/26.4.1","java":"25"},
+            {"name":"neoforge-26.3","dir":"versions/neoforge/26.3","java":"25"},
+            {"name":"neoforge-26.2","dir":"versions/neoforge/26.2","java":"25"},
+            {"name":"neoforge-26.1.2","dir":"versions/neoforge/26.1.2","java":"25"}
+          ]'
+          if [ "$EVENT_NAME" = "workflow_dispatch" ] && [ -n "$SELECTED" ] && [ "$SELECTED" != "all" ]; then
+            FILTERED=$(echo "$ALL_TARGETS" | jq -c --arg sel "$SELECTED" '[.[] | select(.name == $sel)]')
+          else
+            FILTERED=$(echo "$ALL_TARGETS" | jq -c '.')
+          fi
+          echo "matrix=$FILTERED" >> "$GITHUB_OUTPUT"
+          echo "Selected targets: $FILTERED"
+
+  build:
+    needs: prepare
+    runs-on: ubuntu-latest
+    strategy:
+      fail-fast: false
+      max-parallel: 4
+      matrix:
+        include: ${{ fromJson(needs.prepare.outputs.matrix) }}
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v6
+
+      - name: Setup JDK ${{ matrix.java }}
+        uses: actions/setup-java@v5
+        with:
+          java-version: ${{ matrix.java }}
+          distribution: 'temurin'
+
+      - name: Setup Gradle
+        uses: gradle/actions/setup-gradle@v6
+
+      - name: Make Gradle wrapper executable
+        run: sed -i 's/\r$//' ./gradlew && chmod +x ./gradlew
+
+      - name: Build ${{ matrix.name }}
+        run: |
+          for attempt in 1 2 3; do
+            ARGS="--no-daemon -Dorg.gradle.jvmargs=-Xmx2g"
+            if [ "$attempt" -gt 1 ]; then
+              WAIT=$(( (attempt - 1) * 20 ))
+              echo "Build attempt $((attempt - 1)) failed; waiting ${WAIT}s before retry #${attempt}..."
+              sleep "$WAIT"
+              ARGS="$ARGS --refresh-dependencies"
+            fi
+            if ./gradlew -p "${{ matrix.dir }}" build $ARGS; then
+              exit 0
+            fi
+          done
+          exit 1
+
+      - name: Verify built JAR
+        run: |
+          shopt -s nullglob
+          JARS=()
+          for f in "${{ matrix.dir }}"/build/libs/lazyloader-*.jar; do
+            case "$f" in
+              *-sources.jar) continue ;;
+              *) JARS+=("$f") ;;
+            esac
+          done
+          if [ "${#JARS[@]}" -eq 0 ]; then
+            echo "ERROR: No runnable lazyloader-*.jar found in ${{ matrix.dir }}/build/libs"
+            ls -la "${{ matrix.dir }}/build/libs" || true
+            exit 1
+          fi
+          ls -lh "${{ matrix.dir }}"/build/libs/*.jar
+
+      - name: Upload artifacts
+        uses: actions/upload-artifact@v6
+        with:
+          name: ${{ matrix.name }}
+          path: ${{ matrix.dir }}/build/libs/*.jar
+          if-no-files-found: error
+
+  bundle-and-release:
+    needs: build
+    if: ${{ github.event_name != 'workflow_dispatch' || inputs.version == 'all' }}
+    runs-on: ubuntu-latest
+    permissions:
+      contents: write
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v6
+
+      - name: Download Fabric artifacts
+        uses: actions/download-artifact@v6
+        with:
+          pattern: fabric-*
+          merge-multiple: true
+          path: dist-raw
+
+      - name: Download NeoForge artifacts
+        uses: actions/download-artifact@v6
+        with:
+          pattern: neoforge-*
+          merge-multiple: true
+          path: dist-raw
+
+      - name: Collect runnable JARs and generate summary
+        run: |
+          mkdir -p dist
+          shopt -s nullglob
+          for f in dist-raw/*.jar; do
+            case "$f" in
+              *-sources.jar) continue ;;
+              *) cp "$f" dist/ ;;
+            esac
+          done
+          COUNT=$(ls -1 dist/*.jar 2>/dev/null | wc -l)
+          echo "Collected $COUNT runnable JARs:"
+          ls -lh dist/
+          if [ "$COUNT" -ne 8 ]; then
+            echo "ERROR: Expected 8 runnable JARs (4 Fabric + 4 NeoForge), found $COUNT"
+            exit 1
+          fi
+          (cd dist && sha256sum *.jar > SHA256SUMS.txt)
+          {
+            echo "### LazyLoader Multi-Version Builds ($COUNT JARs: 4 Fabric + 4 NeoForge)"
+            echo ""
+            echo "| JAR | Size |"
+            echo "| --- | ---: |"
+            for f in dist/*.jar; do
+              NAME=$(basename "$f")
+              SIZE=$(du -h "$f" | cut -f1)
+              echo "| \`$NAME\` | $SIZE |"
+            done
+          } >> "$GITHUB_STEP_SUMMARY"
+
+      - name: Upload combined bundle artifact
+        uses: actions/upload-artifact@v6
+        with:
+          name: lazyloader-all-versions
+          path: |
+            dist/*.jar
+            dist/SHA256SUMS.txt
+          if-no-files-found: error
+
+      - name: Create or update GitHub Release
+        if: ${{ startsWith(github.ref, 'refs/tags/v') || (github.event_name == 'workflow_dispatch' && inputs.release_tag != '') }}
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+          REPO: ${{ github.repository }}
+          TARGET_SHA: ${{ github.sha }}
+          TAG: ${{ startsWith(github.ref, 'refs/tags/v') && github.ref_name || inputs.release_tag }}
+        run: |
+          if gh release view "$TAG" --repo "$REPO" >/dev/null 2>&1; then
+            echo "Updating existing release $TAG in $REPO..."
+            gh release upload "$TAG" dist/*.jar dist/SHA256SUMS.txt --clobber --repo "$REPO"
+          else
+            echo "Creating release $TAG in $REPO..."
+            gh release create "$TAG" dist/*.jar dist/SHA256SUMS.txt --repo "$REPO" --target "$TARGET_SHA" --generate-notes --title "LazyLoader $TAG"
+          fi
+
+      - name: Publish to Modrinth
+        if: ${{ startsWith(github.ref, 'refs/tags/v') || (github.event_name == 'workflow_dispatch' && inputs.release_tag != '') }}
+        env:
+          MODRINTH_TOKEN: ${{ secrets.MODRINTH_TOKEN }}
+          MODRINTH_PROJECT_ID: ${{ vars.MODRINTH_PROJECT_ID }}
+          DIST_DIR: dist
+          README_PATH: README.md
+          RELEASE_TAG: ${{ startsWith(github.ref, 'refs/tags/v') && github.ref_name || inputs.release_tag }}
+        run: python3 .github/scripts/publish_modrinth.py

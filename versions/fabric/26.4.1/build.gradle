@@ -1,0 +1,63 @@
+plugins {
+    id 'net.fabricmc.fabric-loom' version "${loom_version}"
+}
+
+repositories {
+    maven {
+        name = 'Terraformers'
+        url = 'https://maven.terraformersmc.com/'
+    }
+}
+
+version = project.mod_version
+group = project.maven_group
+
+base {
+    archivesName = project.archives_base_name
+}
+
+sourceSets {
+    main {
+        java.srcDir '../../../common/src/main/java'
+        java.srcDir "../../../compat/${project.screen_compat}/src/main/java"
+        java.srcDir "../../../compat/${project.gui_compat}/src/main/java"
+        java.srcDir '../../../fabric/src/main/java'
+        resources.srcDir '../../../common/src/main/resources'
+        resources.srcDir '../../../fabric/src/main/resources'
+    }
+}
+
+dependencies {
+    minecraft "com.mojang:minecraft:${project.minecraft_version}"
+    implementation "net.fabricmc:fabric-loader:${project.loader_version}"
+    implementation "net.fabricmc.fabric-api:fabric-api:${project.fabric_api_version}"
+    compileOnly "com.terraformersmc:modmenu:${project.modmenu_version}"
+}
+
+processResources {
+    inputs.property 'version', project.version
+    inputs.property 'mc_dep', project.mc_dep
+    duplicatesStrategy = DuplicatesStrategy.EXCLUDE
+
+    filesMatching('fabric.mod.json') {
+        expand 'version': project.version
+        filter { line -> line.replace('"~26.4"', "\"${project.mc_dep}\"") }
+    }
+}
+
+tasks.withType(JavaCompile).configureEach {
+    it.options.release = 25
+    it.options.encoding = 'UTF-8'
+}
+
+java {
+    withSourcesJar()
+    sourceCompatibility = JavaVersion.VERSION_25
+    targetCompatibility = JavaVersion.VERSION_25
+}
+
+jar {
+    from('../../../LICENSE') {
+        rename { "LICENSE_lazyloader" }
+    }
+}

@@ -1,0 +1,27 @@
+{
+  "key.category.lazyloader.general": "LazyLoader",
+  "key.lazyloader.quick_language_toggle": "Szybkie przełączanie języka",
+  "key.lazyloader.open_config": "Otwórz ustawienia LazyLoader",
+
+  "lazyloader.toast.lang_switched": "Język: %s (%s ms)",
+
+  "lazyloader.packs.presets": "Presety",
+  "lazyloader.presets.title": "Presety paczek zasobów",
+  "lazyloader.presets.name_hint": "Nazwa presetu (np. PvP)...",
+  "lazyloader.presets.save": "Zapisz obecny",
+  "lazyloader.presets.apply": "Zastosuj",
+  "lazyloader.presets.empty": "Brak zapisanych presetów. Zapisz obecny zestaw powyżej.",
+
+  "lazyloader.config.title": "Ustawienia LazyLoader",
+  "lazyloader.config.instant_language_reload": "Natychmiastowy język",
+  "lazyloader.config.pinned_languages": "Przypięte języki",
+  "lazyloader.config.quick_toggle": "Skrót 2 języków",
+  "lazyloader.config.quick_toggle_toast": "Info na actionbar",
+  "lazyloader.config.draggable_packs": "Drag & Drop paczek",
+  "lazyloader.config.draggable_servers": "Drag & Drop serwerów",
+  "lazyloader.config.smart_pack_reload": "Mądre przeładowanie",
+  "lazyloader.config.skip_pack_warning": "Bez ostrzeżeń",
+  "lazyloader.config.pack_presets": "Presety paczek",
+  "lazyloader.config.primary_lang": "Język główny",
+  "lazyloader.config.secondary_lang": "Drugi język"
+}

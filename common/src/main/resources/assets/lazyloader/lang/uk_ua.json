@@ -1,0 +1,27 @@
+{
+  "key.category.lazyloader.general": "LazyLoader",
+  "key.lazyloader.quick_language_toggle": "Швидке перемикання мови",
+  "key.lazyloader.open_config": "Відкрити налаштування LazyLoader",
+
+  "lazyloader.toast.lang_switched": "Мова: %s (%s мс)",
+
+  "lazyloader.packs.presets": "Пресети",
+  "lazyloader.presets.title": "Пресети ресурспаків",
+  "lazyloader.presets.name_hint": "Назва пресету (напр. PvP)...",
+  "lazyloader.presets.save": "Зберегти",
+  "lazyloader.presets.apply": "Застосувати",
+  "lazyloader.presets.empty": "Ще немає збережених пресетів. Збережіть поточний набір вище.",
+
+  "lazyloader.config.title": "Налаштування LazyLoader",
+  "lazyloader.config.instant_language_reload": "Миттєва зміна мови",
+  "lazyloader.config.pinned_languages": "Закріплені мови",
+  "lazyloader.config.quick_toggle": "Хоткей 2 мов",
+  "lazyloader.config.quick_toggle_toast": "Показ в actionbar",
+  "lazyloader.config.draggable_packs": "Drag & Drop паків",
+  "lazyloader.config.draggable_servers": "Drag & Drop серверів",
+  "lazyloader.config.smart_pack_reload": "Розумний релоад",
+  "lazyloader.config.skip_pack_warning": "Без попереджень",
+  "lazyloader.config.pack_presets": "Пресети ресурспаків",
+  "lazyloader.config.primary_lang": "Основна мова",
+  "lazyloader.config.secondary_lang": "Друга мова"
+}

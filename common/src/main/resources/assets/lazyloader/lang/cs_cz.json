@@ -1,0 +1,27 @@
+{
+  "key.category.lazyloader.general": "LazyLoader",
+  "key.lazyloader.quick_language_toggle": "Rychlé přepnutí jazyka",
+  "key.lazyloader.open_config": "Otevřít nastavení LazyLoader",
+
+  "lazyloader.toast.lang_switched": "Jazyk: %s (%s ms)",
+
+  "lazyloader.packs.presets": "Presety",
+  "lazyloader.presets.title": "Presety balíčků zdrojů",
+  "lazyloader.presets.name_hint": "Název presetu (např. PvP)...",
+  "lazyloader.presets.save": "Uložit aktuální",
+  "lazyloader.presets.apply": "Použít",
+  "lazyloader.presets.empty": "Zatím žádné presety. Uložte aktuální výběr výše.",
+
+  "lazyloader.config.title": "Nastavení LazyLoader",
+  "lazyloader.config.instant_language_reload": "Okamžitý jazyk",
+  "lazyloader.config.pinned_languages": "Připnuté jazyky",
+  "lazyloader.config.quick_toggle": "Zkratka 2 jazyků",
+  "lazyloader.config.quick_toggle_toast": "Info v actionbar",
+  "lazyloader.config.draggable_packs": "Drag & Drop balíčků",
+  "lazyloader.config.draggable_servers": "Drag & Drop serverů",
+  "lazyloader.config.smart_pack_reload": "Chytrý reload",
+  "lazyloader.config.skip_pack_warning": "Bez varování",
+  "lazyloader.config.pack_presets": "Presety balíčků",
+  "lazyloader.config.primary_lang": "Hlavní jazyk",
+  "lazyloader.config.secondary_lang": "Druhý jazyk"
+}

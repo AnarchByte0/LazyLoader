@@ -1,0 +1,22 @@
+{
+  "required": true,
+  "minVersion": "0.8",
+  "package": "dev.lazyloader.mixin",
+  "compatibilityLevel": "JAVA_25",
+  "client": [
+    "LanguageSelectScreenMixin",
+    "LanguageSelectionListAccessor",
+    "LanguageSelectionListEntryAccessor",
+    "LanguageSelectionListEntryMixin",
+    "LanguageSelectionListMixin",
+    "PackSelectionModelAccessor",
+    "PackSelectionScreenMixin",
+    "TransferableSelectionListPackEntryMixin",
+    "ServerSelectionListAccessor",
+    "OnlineServerEntryAccessor",
+    "JoinMultiplayerScreenMixin"
+  ],
+  "injectors": {
+    "defaultRequire": 1
+  }
+}

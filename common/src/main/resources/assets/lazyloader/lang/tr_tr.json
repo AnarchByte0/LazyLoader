@@ -1,0 +1,27 @@
+{
+  "key.category.lazyloader.general": "LazyLoader",
+  "key.lazyloader.quick_language_toggle": "Hızlı Dil Değiştir",
+  "key.lazyloader.open_config": "LazyLoader Ayarlarını Aç",
+
+  "lazyloader.toast.lang_switched": "Dil: %s (%s ms)",
+
+  "lazyloader.packs.presets": "Şablonlar",
+  "lazyloader.presets.title": "Kaynak Paketi Şablonları",
+  "lazyloader.presets.name_hint": "Şablon adı (örn. PvP)...",
+  "lazyloader.presets.save": "Kaydet",
+  "lazyloader.presets.apply": "Uygula",
+  "lazyloader.presets.empty": "Henüz kayıtlı şablon yok. Mevcut seçiminizi yukarıdan kaydedin.",
+
+  "lazyloader.config.title": "LazyLoader Ayarları",
+  "lazyloader.config.instant_language_reload": "Anında Dil Yenileme",
+  "lazyloader.config.pinned_languages": "Sabitlenen Diller",
+  "lazyloader.config.quick_toggle": "Hızlı Dil Tuşu",
+  "lazyloader.config.quick_toggle_toast": "Actionbar Bilgisi",
+  "lazyloader.config.draggable_packs": "Sürükle-Bırak Paket",
+  "lazyloader.config.draggable_servers": "Sürükle-Bırak Sunucu",
+  "lazyloader.config.smart_pack_reload": "Akıllı Yenileme",
+  "lazyloader.config.skip_pack_warning": "Uyarıları Atla",
+  "lazyloader.config.pack_presets": "Paket Şablonları",
+  "lazyloader.config.primary_lang": "Birincil Dil",
+  "lazyloader.config.secondary_lang": "İkincil Dil"
+}

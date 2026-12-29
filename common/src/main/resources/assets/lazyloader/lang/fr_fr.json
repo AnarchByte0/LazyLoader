@@ -1,0 +1,27 @@
+{
+  "key.category.lazyloader.general": "LazyLoader",
+  "key.lazyloader.quick_language_toggle": "Changement rapide de langue",
+  "key.lazyloader.open_config": "Ouvrir la config LazyLoader",
+
+  "lazyloader.toast.lang_switched": "Langue : %s (%s ms)",
+
+  "lazyloader.packs.presets": "Préréglages",
+  "lazyloader.presets.title": "Préréglages de packs",
+  "lazyloader.presets.name_hint": "Nom du préréglage (ex. PvP)...",
+  "lazyloader.presets.save": "Enregistrer",
+  "lazyloader.presets.apply": "Appliquer",
+  "lazyloader.presets.empty": "Aucun préréglage enregistré. Enregistrez votre sélection ci-dessus.",
+
+  "lazyloader.config.title": "Paramètres LazyLoader",
+  "lazyloader.config.instant_language_reload": "Langue instantanée",
+  "lazyloader.config.pinned_languages": "Langues épinglées",
+  "lazyloader.config.quick_toggle": "Raccourci langue",
+  "lazyloader.config.quick_toggle_toast": "Info barre d'action",
+  "lazyloader.config.draggable_packs": "Glisser-déposer packs",
+  "lazyloader.config.draggable_servers": "Glisser-déposer serveurs",
+  "lazyloader.config.smart_pack_reload": "Rechargement malin",
+  "lazyloader.config.skip_pack_warning": "Ignorer alertes",
+  "lazyloader.config.pack_presets": "Préréglages de packs",
+  "lazyloader.config.primary_lang": "Langue principale",
+  "lazyloader.config.secondary_lang": "Langue secondaire"
+}
