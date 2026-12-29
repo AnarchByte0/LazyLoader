@@ -6,19 +6,19 @@ Lazy Loader uses **shared `common/` + minimal `compat/` overlays** with Atom-sty
 
 | Minecraft | Java | Loader | Fabric API | Compat | Output JAR |
 | --- | --- | --- | --- | --- | --- |
-| `26.4.1` | 25 | `>=0.20.1` | `0.170.1+26.4.1` | `screen-gui` + `gui-26_4` | `lazyloader-1.0.0+mc26.4.1-fabric.jar` |
-| `26.3` | 25 | `>=0.20.1` | `0.170.0+26.3` | `screen-gui` + `gui-26_1` | `lazyloader-1.0.0+mc26.3-fabric.jar` |
-| `26.2` | 25 | `>=0.20.1` | `0.161.2+26.2` | `screen-gui` + `gui-26_1` | `lazyloader-1.0.0+mc26.2-fabric.jar` |
-| `26.1.2` | 25 | `>=0.19.2` | `0.146.1+26.1.2` | `screen-mc` + `gui-26_1` | `lazyloader-1.0.0+mc26.1.2-fabric.jar` |
+| `26.4.1` | 25 | `>=0.20.1` | `0.170.1+26.4.1` | `screen-gui` + `gui-26_4` | `lazyloader-1.0.1+mc26.4.1-fabric.jar` |
+| `26.3` | 25 | `>=0.20.1` | `0.170.0+26.3` | `screen-gui` + `gui-26_1` | `lazyloader-1.0.1+mc26.3-fabric.jar` |
+| `26.2` | 25 | `>=0.20.1` | `0.161.2+26.2` | `screen-gui` + `gui-26_1` | `lazyloader-1.0.1+mc26.2-fabric.jar` |
+| `26.1.2` | 25 | `>=0.19.2` | `0.146.1+26.1.2` | `screen-mc` + `gui-26_1` | `lazyloader-1.0.1+mc26.1.2-fabric.jar` |
 
 ## NeoForge targets (4)
 
 | Minecraft | Java | NeoForge | Compat | Output JAR |
 | --- | --- | --- | --- | --- |
-| `26.4.1` | 25 | `26.4.1.5-beta` | `screen-gui` + `gui-26_4` | `lazyloader-1.0.0+mc26.4.1-neoforge.jar` |
-| `26.3` | 25 | `26.3.0.119` | `screen-gui` + `gui-26_1` | `lazyloader-1.0.0+mc26.3-neoforge.jar` |
-| `26.2` | 25 | `26.2.0.95` | `screen-gui` + `gui-26_1` | `lazyloader-1.0.0+mc26.2-neoforge.jar` |
-| `26.1.2` | 25 | `26.1.2.130` | `screen-mc` + `gui-26_1` | `lazyloader-1.0.0+mc26.1.2-neoforge.jar` |
+| `26.4.1` | 25 | `26.4.1.5-beta` | `screen-gui` + `gui-26_4` | `lazyloader-1.0.1+mc26.4.1-neoforge.jar` |
+| `26.3` | 25 | `26.3.0.119` | `screen-gui` + `gui-26_1` | `lazyloader-1.0.1+mc26.3-neoforge.jar` |
+| `26.2` | 25 | `26.2.0.95` | `screen-gui` + `gui-26_1` | `lazyloader-1.0.1+mc26.2-neoforge.jar` |
+| `26.1.2` | 25 | `26.1.2.130` | `screen-mc` + `gui-26_1` | `lazyloader-1.0.1+mc26.1.2-neoforge.jar` |
 
 ## Notes
 
