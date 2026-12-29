@@ -18,7 +18,7 @@ public abstract class TransferableSelectionListPackEntryMixin {
 
     @Inject(method = "handlePackSelection", at = @At("HEAD"), cancellable = true)
     private void lazyloader$skipIncompatibleWarning(CallbackInfo ci) {
-        if (LazyLoaderConfig.get().skipIncompatiblePackWarning) {
+        if (LazyLoaderConfig.get().skipIncompatiblePackWarning && this.pack.canSelect()) {
             this.pack.select();
             ci.cancel();
         }

@@ -29,13 +29,17 @@ public abstract class LanguageSelectionListMixin extends ObjectSelectionList imp
 
     @Inject(method = "filterEntries", at = @At("TAIL"))
     private void lazyloader$sortPinnedFirst(String query, CallbackInfo ci) {
+        LanguageSearchHolder.setActiveList(this);
         this.lazyloader$lastQuery = query != null ? query : "";
         LazyLoaderConfig config = LazyLoaderConfig.get();
         if (!config.pinnedLanguagesEnabled || config.pinnedLanguages.isEmpty()) {
             return;
         }
         this.sort(Comparator.comparingInt((Object entry) -> {
-            String code = ((LanguageSelectionListEntryAccessor) entry).lazyloader$getCode();
+            if (!(entry instanceof LanguageSelectionListEntryAccessor acc)) {
+                return Integer.MAX_VALUE;
+            }
+            String code = acc.lazyloader$getCode();
             int idx = config.pinnedLanguages.indexOf(code);
             return idx >= 0 ? idx : Integer.MAX_VALUE;
         }));

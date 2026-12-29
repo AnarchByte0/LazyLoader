@@ -1,5 +1,6 @@
 package dev.lazyloader.mixin;
 
+import dev.lazyloader.LazyLoaderCommon;
 import dev.lazyloader.compat.ScreenCompat;
 import dev.lazyloader.config.LazyLoaderConfig;
 import dev.lazyloader.feature.DragRenderHelper;
@@ -19,7 +20,6 @@ import org.spongepowered.asm.mixin.Shadow;
 import org.spongepowered.asm.mixin.Unique;
 import org.spongepowered.asm.mixin.injection.At;
 import org.spongepowered.asm.mixin.injection.Inject;
-import org.spongepowered.asm.mixin.injection.Redirect;
 import org.spongepowered.asm.mixin.injection.callback.CallbackInfo;
 
 import java.nio.file.Path;
@@ -72,6 +72,7 @@ public abstract class PackSelectionScreenMixin extends Screen {
 
     @Inject(method = "init", at = @At("TAIL"))
     private void lazyloader$onInit(CallbackInfo ci) {
+        this.lazyloader$resetDrag();
         if (this.lazyloader$initialSelectedIds == null) {
             this.lazyloader$initialSelectedIds = this.model.getSelected()
                     .map(PackSelectionModel.Entry::getId)
@@ -100,23 +101,33 @@ public abstract class PackSelectionScreenMixin extends Screen {
         }
     }
 
-    @Redirect(
-            method = "onClose",
-            at = @At(
-                    value = "INVOKE",
-                    target = "Lnet/minecraft/client/gui/screens/packs/PackSelectionModel;commit()V"
-            )
-    )
-    private void lazyloader$smartCommit(PackSelectionModel model) {
-        if (LazyLoaderConfig.get().smartPackReloadEnabled && this.lazyloader$initialSelectedIds != null) {
-            List<String> currentSelectedIds = model.getSelected()
+    @Unique
+    private void lazyloader$resetDrag() {
+        this.lazyloader$draggingPack = null;
+        this.lazyloader$dragActive = false;
+        this.lazyloader$hoveredList = null;
+        this.lazyloader$dropIndex = -1;
+    }
+
+    @Inject(method = "onClose", at = @At("HEAD"))
+    private void lazyloader$beforeClose(CallbackInfo ci) {
+        this.lazyloader$resetDrag();
+        if (LazyLoaderConfig.get().smartPackReloadEnabled
+                && this.lazyloader$initialSelectedIds != null
+                && this.minecraft != null
+                && this.packDir.equals(this.minecraft.getResourcePackDirectory())) {
+            List<String> currentSelectedIds = this.model.getSelected()
                     .map(PackSelectionModel.Entry::getId)
                     .toList();
             if (currentSelectedIds.equals(this.lazyloader$initialSelectedIds)) {
-                return;
+                LazyLoaderCommon.suppressUnchangedPackReload = true;
             }
         }
-        model.commit();
+    }
+
+    @Inject(method = "onClose", at = @At("RETURN"))
+    private void lazyloader$afterClose(CallbackInfo ci) {
+        LazyLoaderCommon.suppressUnchangedPackReload = false;
     }
 
     @Override
@@ -168,14 +179,16 @@ public abstract class PackSelectionScreenMixin extends Screen {
                 if (this.selectedPackList != null && this.selectedPackList.isMouseOver(event.x(), event.y())) {
                     this.lazyloader$hoveredList = this.selectedPackList;
                     DragRenderHelper.autoScroll(this.selectedPackList, event.y());
+                    int startIdx = this.lazyloader$firstPackChildIndex(this.selectedPackList);
                     this.lazyloader$dropIndex = DragRenderHelper.computeInsertIndex(
-                            this.selectedPackList, event.y(), this.selectedPackList.children().size()
+                            this.selectedPackList, event.y(), startIdx, this.selectedPackList.children().size()
                     );
                 } else if (this.availablePackList != null && this.availablePackList.isMouseOver(event.x(), event.y())) {
                     this.lazyloader$hoveredList = this.availablePackList;
                     DragRenderHelper.autoScroll(this.availablePackList, event.y());
+                    int startIdx = this.lazyloader$firstPackChildIndex(this.availablePackList);
                     this.lazyloader$dropIndex = DragRenderHelper.computeInsertIndex(
-                            this.availablePackList, event.y(), this.availablePackList.children().size()
+                            this.availablePackList, event.y(), startIdx, this.availablePackList.children().size()
                     );
                 } else {
                     this.lazyloader$hoveredList = null;
@@ -225,7 +238,7 @@ public abstract class PackSelectionScreenMixin extends Screen {
             if (pack.isFixedPosition()) {
                 return;
             }
-            int targetIdx = Math.max(0, Math.min(dropIdx, selected.size()));
+            int targetIdx = this.lazyloader$resolveSelectedInsertIndex(selected, dropIdx);
             if (targetIdx > currentIdx) {
                 targetIdx--;
             }
@@ -243,7 +256,7 @@ public abstract class PackSelectionScreenMixin extends Screen {
                 return;
             }
             Pack pack = unselected.remove(srcIdx);
-            int targetIdx = Math.max(0, Math.min(dropIdx, selected.size()));
+            int targetIdx = this.lazyloader$resolveSelectedInsertIndex(selected, dropIdx);
             int clamped = this.lazyloader$clampForFixedPacks(selected, targetIdx);
             selected.add(clamped, pack);
             accessor.lazyloader$updateRepoSelectedList();
@@ -254,6 +267,36 @@ public abstract class PackSelectionScreenMixin extends Screen {
             }
             dragged.unselect();
         }
+    }
+
+    @Unique
+    private int lazyloader$firstPackChildIndex(TransferableSelectionList list) {
+        if (list == null) {
+            return 0;
+        }
+        List<?> children = list.children();
+        for (int i = 0; i < children.size(); i++) {
+            if (children.get(i) instanceof TransferableSelectionList.PackEntry) {
+                return i;
+            }
+        }
+        return children.size();
+    }
+
+    @Unique
+    private int lazyloader$resolveSelectedInsertIndex(List<Pack> selected, int dropChildIdx) {
+        if (this.selectedPackList != null) {
+            List<?> children = this.selectedPackList.children();
+            if (dropChildIdx >= 0 && dropChildIdx < children.size()
+                    && children.get(dropChildIdx) instanceof TransferableSelectionList.PackEntry targetEntry) {
+                String targetId = ((TransferableSelectionListPackEntryAccessor) targetEntry).lazyloader$getPack().getId();
+                int idx = this.lazyloader$indexOfPack(selected, targetId);
+                if (idx >= 0) {
+                    return idx;
+                }
+            }
+        }
+        return selected.size();
     }
 
     @Unique
@@ -284,9 +327,11 @@ public abstract class PackSelectionScreenMixin extends Screen {
         super.extractRenderState(graphics, mouseX, mouseY, partialTick);
         if (this.lazyloader$dragActive && this.lazyloader$draggingPack != null) {
             if (this.lazyloader$hoveredList != null && this.lazyloader$dropIndex >= 0) {
+                int startIdx = this.lazyloader$firstPackChildIndex(this.lazyloader$hoveredList);
                 int y = DragRenderHelper.computeDropLineY(
                         this.lazyloader$hoveredList,
                         this.lazyloader$dropIndex,
+                        startIdx,
                         this.lazyloader$hoveredList.children().size()
                 );
                 DragRenderHelper.renderDropLine(

@@ -23,10 +23,6 @@ public abstract class LanguageSelectionListEntryMixin extends ObjectSelectionLis
     @Final
     private String code;
 
-    @Shadow(remap = false)
-    @Final
-    ObjectSelectionList<?> this$1;
-
     @Inject(method = "extractContent", at = @At("TAIL"))
     private void lazyloader$renderPinStar(GuiGraphicsExtractor graphics, boolean isHovered, CallbackInfo ci) {
         LazyLoaderConfig config = LazyLoaderConfig.get();
@@ -54,10 +50,7 @@ public abstract class LanguageSelectionListEntryMixin extends ObjectSelectionLis
         boolean isStarClick = event.isLeftMouse() && event.x() >= this.getContentRight() - STAR_HITBOX_WIDTH;
         if (isRightClick || isStarClick) {
             config.togglePin(this.code);
-            if (this.this$1 instanceof LanguageSelectionListAccessor accessor) {
-                String query = this.this$1 instanceof LanguageSearchHolder holder ? holder.lazyloader$getLastQuery() : "";
-                accessor.lazyloader$filterEntries(query);
-            }
+            LanguageSearchHolder.refreshActiveList();
             cir.setReturnValue(true);
         }
     }

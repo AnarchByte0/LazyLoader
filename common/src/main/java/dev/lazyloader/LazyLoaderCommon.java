@@ -18,6 +18,7 @@ public final class LazyLoaderCommon {
     public static final KeyMapping.Category CATEGORY = new KeyMapping.Category(
             Identifier.fromNamespaceAndPath(MOD_ID, "general")
     );
+    public static boolean suppressUnchangedPackReload = false;
 
     private LazyLoaderCommon() {}
 

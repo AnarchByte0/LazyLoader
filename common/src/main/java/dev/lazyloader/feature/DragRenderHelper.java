@@ -51,7 +51,12 @@ public final class DragRenderHelper {
     }
 
     public static int computeInsertIndex(AbstractSelectionList<?> list, double mouseY, int count) {
-        for (int i = 0; i < count; i++) {
+        return computeInsertIndex(list, mouseY, 0, count);
+    }
+
+    public static int computeInsertIndex(AbstractSelectionList<?> list, double mouseY, int startIndex, int endIndex) {
+        int start = Math.max(0, startIndex);
+        for (int i = start; i < endIndex; i++) {
             int rowTop = list.getRowTop(i);
             int rowBottom = list.getRowBottom(i);
             int mid = (rowTop + rowBottom) / 2;
@@ -59,18 +64,22 @@ public final class DragRenderHelper {
                 return i;
             }
         }
-        return count;
+        return endIndex;
     }
 
     public static int computeDropLineY(AbstractSelectionList<?> list, int targetIndex, int count) {
-        if (count == 0) {
-            return list.getY() + 6;
+        return computeDropLineY(list, targetIndex, 0, count);
+    }
+
+    public static int computeDropLineY(AbstractSelectionList<?> list, int targetIndex, int startIndex, int endIndex) {
+        if (startIndex >= endIndex) {
+            return startIndex > 0 ? list.getRowBottom(startIndex - 1) : list.getY() + 6;
         }
-        if (targetIndex <= 0) {
-            return list.getRowTop(0);
+        if (targetIndex <= startIndex) {
+            return list.getRowTop(startIndex);
         }
-        if (targetIndex >= count) {
-            return list.getRowBottom(count - 1);
+        if (targetIndex >= endIndex) {
+            return list.getRowBottom(endIndex - 1);
         }
         return list.getRowTop(targetIndex);
     }
