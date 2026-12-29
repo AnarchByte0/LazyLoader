@@ -21,6 +21,7 @@ public abstract class LanguageSelectScreenMixin {
 
     @Redirect(
             method = "onDone",
+            require = 0,
             at = @At(
                     value = "INVOKE",
                     target = "Lnet/minecraft/client/Minecraft;reloadResourcePacks()Ljava/util/concurrent/CompletableFuture;"

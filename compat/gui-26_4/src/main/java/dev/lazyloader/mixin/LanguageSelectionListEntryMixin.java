@@ -14,8 +14,9 @@ import org.spongepowered.asm.mixin.injection.Inject;
 import org.spongepowered.asm.mixin.injection.callback.CallbackInfo;
 import org.spongepowered.asm.mixin.injection.callback.CallbackInfoReturnable;
 
+@SuppressWarnings("rawtypes")
 @Mixin(targets = "net.minecraft.client.gui.screens.options.LanguageSelectScreen$LanguageSelectionList$Entry")
-public abstract class LanguageSelectionListEntryMixin extends ObjectSelectionList.Entry<LanguageSelectionListEntryMixin> {
+public abstract class LanguageSelectionListEntryMixin extends ObjectSelectionList.Entry {
     private static final int STAR_HITBOX_WIDTH = 20;
 
     @Shadow

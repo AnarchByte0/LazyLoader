@@ -2,6 +2,7 @@
   "required": true,
   "minVersion": "0.8",
   "package": "dev.lazyloader.mixin",
+  "plugin": "dev.lazyloader.mixin.LazyLoaderMixinPlugin",
   "compatibilityLevel": "JAVA_25",
   "client": [
     "LanguageSelectScreenMixin",
@@ -11,6 +12,7 @@
     "LanguageSelectionListMixin",
     "PackSelectionModelAccessor",
     "PackSelectionScreenMixin",
+    "TransferableSelectionListPackEntryAccessor",
     "TransferableSelectionListPackEntryMixin",
     "ServerSelectionListAccessor",
     "OnlineServerEntryAccessor",

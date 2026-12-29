@@ -176,7 +176,7 @@ def main():
             "changelog": changelog,
             "dependencies": deps,
             "game_versions": game_versions,
-            "version_type": "release",
+            "version_type": os.environ.get("MODRINTH_VERSION_TYPE", "beta").strip() or "beta",
             "loaders": [loader],
             "featured": True,
             "file_parts": ["file"],

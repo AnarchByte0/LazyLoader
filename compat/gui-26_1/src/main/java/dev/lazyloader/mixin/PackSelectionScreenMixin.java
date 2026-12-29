@@ -140,7 +140,7 @@ public abstract class PackSelectionScreenMixin extends Screen {
             if (event.x() < packEntry.getContentX() + 34) {
                 return false;
             }
-            PackSelectionModel.Entry entry = ((TransferableSelectionListPackEntryMixin) (Object) packEntry).lazyloader$getPack();
+            PackSelectionModel.Entry entry = ((TransferableSelectionListPackEntryAccessor) packEntry).lazyloader$getPack();
             if (fromSelected && !entry.canUnselect() && entry.isFixedPosition()) {
                 return false;
             }

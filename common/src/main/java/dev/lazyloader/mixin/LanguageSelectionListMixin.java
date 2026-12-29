@@ -12,8 +12,9 @@ import org.spongepowered.asm.mixin.injection.callback.CallbackInfo;
 
 import java.util.Comparator;
 
+@SuppressWarnings({"rawtypes", "unchecked"})
 @Mixin(targets = "net.minecraft.client.gui.screens.options.LanguageSelectScreen$LanguageSelectionList")
-public abstract class LanguageSelectionListMixin extends ObjectSelectionList<LanguageSelectionListEntryMixin> implements LanguageSearchHolder {
+public abstract class LanguageSelectionListMixin extends ObjectSelectionList implements LanguageSearchHolder {
     @Unique
     private String lazyloader$lastQuery = "";
 
@@ -33,7 +34,7 @@ public abstract class LanguageSelectionListMixin extends ObjectSelectionList<Lan
         if (!config.pinnedLanguagesEnabled || config.pinnedLanguages.isEmpty()) {
             return;
         }
-        this.sort(Comparator.comparingInt(entry -> {
+        this.sort(Comparator.comparingInt((Object entry) -> {
             String code = ((LanguageSelectionListEntryAccessor) entry).lazyloader$getCode();
             int idx = config.pinnedLanguages.indexOf(code);
             return idx >= 0 ? idx : Integer.MAX_VALUE;
