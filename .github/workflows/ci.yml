@@ -176,7 +176,7 @@ jobs:
           fi
           (cd dist && sha256sum *.jar > SHA256SUMS.txt)
           {
-            echo "### LazyLoader Multi-Version Builds ($COUNT JARs: 4 Fabric + 4 NeoForge)"
+            echo "### Lazy Loader Multi-Version Builds ($COUNT JARs: 4 Fabric + 4 NeoForge)"
             echo ""
             echo "| JAR | Size |"
             echo "| --- | ---: |"
@@ -209,7 +209,7 @@ jobs:
             gh release upload "$TAG" dist/*.jar dist/SHA256SUMS.txt --clobber --repo "$REPO"
           else
             echo "Creating release $TAG in $REPO..."
-            gh release create "$TAG" dist/*.jar dist/SHA256SUMS.txt --repo "$REPO" --target "$TARGET_SHA" --generate-notes --title "LazyLoader $TAG"
+            gh release create "$TAG" dist/*.jar dist/SHA256SUMS.txt --repo "$REPO" --target "$TARGET_SHA" --generate-notes --title "Lazy Loader $TAG"
           fi
 
       - name: Publish to Modrinth

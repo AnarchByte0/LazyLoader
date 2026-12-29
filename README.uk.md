@@ -1,8 +1,8 @@
 <div align="center">
 
-<img src="common/src/main/resources/assets/lazyloader/icon.png" alt="Логотип LazyLoader" width="96" height="96" />
+<img src="common/src/main/resources/assets/lazyloader/icon.png" alt="Логотип Lazy Loader" width="96" height="96" />
 
-# LazyLoader
+# Lazy Loader
 
 ### Миттєве перемикання мов і зручне керування ресурспаками для Minecraft
 
@@ -49,7 +49,7 @@
 ### NeoForge
 1. Встанови **NeoForge** під свою версію Minecraft.
 2. Поклади `lazyloader-<version>+mc<mc>-neoforge.jar` у папку `mods/`.
-3. Відкривай налаштування через **Mods → LazyLoader → Config**.
+3. Відкривай налаштування через **Mods → Lazy Loader → Config**.
 
 ---
 
@@ -65,7 +65,7 @@
 
 ## Продуктивність
 
-| Дія | Ванілла | LazyLoader |
+| Дія | Ванілла | Lazy Loader |
 | :--- | :--- | :--- |
 | **Зміна мови** | `5–15 с` *(повний релоад)* | **`~15–50 мс`** *(тільки мова)* |
 | **Закрити меню паків без змін** | Повний релоад ресурсів | **`0 мс`** *(пропускається)* |

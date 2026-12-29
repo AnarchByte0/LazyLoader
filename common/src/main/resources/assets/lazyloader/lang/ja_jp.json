@@ -1,7 +1,7 @@
 {
-  "key.category.lazyloader.general": "LazyLoader",
+  "key.category.lazyloader.general": "Lazy Loader",
   "key.lazyloader.quick_language_toggle": "言語クイック切替",
-  "key.lazyloader.open_config": "LazyLoader設定を開く",
+  "key.lazyloader.open_config": "Lazy Loader設定を開く",
 
   "lazyloader.toast.lang_switched": "言語: %s (%s ms)",
 
@@ -12,7 +12,7 @@
   "lazyloader.presets.apply": "適用",
   "lazyloader.presets.empty": "プリセットがありません。上から現在の構成を保存できます。",
 
-  "lazyloader.config.title": "LazyLoader 設定",
+  "lazyloader.config.title": "Lazy Loader 設定",
   "lazyloader.config.instant_language_reload": "即時言語切替",
   "lazyloader.config.pinned_languages": "ピン留め言語",
   "lazyloader.config.quick_toggle": "言語切替キー",

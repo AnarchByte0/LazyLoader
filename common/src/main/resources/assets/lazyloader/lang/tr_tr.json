@@ -1,7 +1,7 @@
 {
-  "key.category.lazyloader.general": "LazyLoader",
+  "key.category.lazyloader.general": "Lazy Loader",
   "key.lazyloader.quick_language_toggle": "Hızlı Dil Değiştir",
-  "key.lazyloader.open_config": "LazyLoader Ayarlarını Aç",
+  "key.lazyloader.open_config": "Lazy Loader Ayarlarını Aç",
 
   "lazyloader.toast.lang_switched": "Dil: %s (%s ms)",
 
@@ -12,7 +12,7 @@
   "lazyloader.presets.apply": "Uygula",
   "lazyloader.presets.empty": "Henüz kayıtlı şablon yok. Mevcut seçiminizi yukarıdan kaydedin.",
 
-  "lazyloader.config.title": "LazyLoader Ayarları",
+  "lazyloader.config.title": "Lazy Loader Ayarları",
   "lazyloader.config.instant_language_reload": "Anında Dil Yenileme",
   "lazyloader.config.pinned_languages": "Sabitlenen Diller",
   "lazyloader.config.quick_toggle": "Hızlı Dil Tuşu",

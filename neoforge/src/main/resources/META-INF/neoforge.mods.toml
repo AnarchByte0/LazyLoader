@@ -6,7 +6,7 @@ issueTrackerURL="https://github.com/AnarchByte0/LazyLoader/issues"
 [[mods]]
 modId="lazyloader"
 version="${version}"
-displayName="LazyLoader"
+displayName="Lazy Loader"
 displayURL="https://github.com/AnarchByte0/LazyLoader"
 logoFile="assets/lazyloader/icon.png"
 authors="AnarchByte0"

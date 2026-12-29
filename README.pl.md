@@ -1,8 +1,8 @@
 <div align="center">
 
-<img src="common/src/main/resources/assets/lazyloader/icon.png" alt="LazyLoader logo" width="96" height="96" />
+<img src="common/src/main/resources/assets/lazyloader/icon.png" alt="Lazy Loader logo" width="96" height="96" />
 
-# LazyLoader
+# Lazy Loader
 
 ### Natychmiastowa Zmiana Języka i Szybkie Zarządzanie Paczkami dla Minecraft
 

@@ -1,7 +1,7 @@
 {
-  "key.category.lazyloader.general": "LazyLoader",
+  "key.category.lazyloader.general": "Lazy Loader",
   "key.lazyloader.quick_language_toggle": "快速切換語言",
-  "key.lazyloader.open_config": "開啟 LazyLoader 設定",
+  "key.lazyloader.open_config": "開啟 Lazy Loader 設定",
 
   "lazyloader.toast.lang_switched": "語言：%s (%s 毫秒)",
 
@@ -12,7 +12,7 @@
   "lazyloader.presets.apply": "套用",
   "lazyloader.presets.empty": "尚無已儲存的預設集，請在上方儲存目前組合。",
 
-  "lazyloader.config.title": "LazyLoader 設定",
+  "lazyloader.config.title": "Lazy Loader 設定",
   "lazyloader.config.instant_language_reload": "即時切換語言",
   "lazyloader.config.pinned_languages": "釘選語言",
   "lazyloader.config.quick_toggle": "語言快捷鍵",

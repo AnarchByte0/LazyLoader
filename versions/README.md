@@ -1,6 +1,6 @@
 # versions
 
-LazyLoader uses **shared `common/` + minimal `compat/` overlays** with Atom-style `+mc<ver>-<loader>` JAR naming (`lazyloader-<version>+mc<mc>-fabric.jar` / `lazyloader-<version>+mc<mc>-neoforge.jar`).
+Lazy Loader uses **shared `common/` + minimal `compat/` overlays** with Atom-style `+mc<ver>-<loader>` JAR naming (`lazyloader-<version>+mc<mc>-fabric.jar` / `lazyloader-<version>+mc<mc>-neoforge.jar`).
 
 ## Fabric targets (4)
 

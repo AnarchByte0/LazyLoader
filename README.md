@@ -1,8 +1,8 @@
 <div align="center">
 
-<img src="common/src/main/resources/assets/lazyloader/icon.png" alt="LazyLoader logo" width="96" height="96" />
+<img src="common/src/main/resources/assets/lazyloader/icon.png" alt="Lazy Loader logo" width="96" height="96" />
 
-# LazyLoader
+# Lazy Loader
 
 ### Instant Language Switching & Fast Resource Pack Management for Minecraft
 
@@ -44,30 +44,30 @@ Download the latest release from **[GitHub Releases](https://github.com/AnarchBy
 ### Fabric
 1. Install **Fabric Loader** and **Fabric API** for your Minecraft version.
 2. Put `lazyloader-<version>+mc<mc>-fabric.jar` into your `mods/` folder.
-3. *(Optional)* Install **Mod Menu** to open LazyLoader settings from the Mods screen.
+3. *(Optional)* Install **Mod Menu** to open Lazy Loader settings from the Mods screen.
 
 ### NeoForge
 1. Install **NeoForge** for your Minecraft version.
 2. Put `lazyloader-<version>+mc<mc>-neoforge.jar` into your `mods/` folder.
-3. Open **Mods → LazyLoader → Config** to customize every toggle.
+3. Open **Mods → Lazy Loader → Config** to customize every toggle.
 
 ---
 
 ## Controls
 
-All keys can be rebound in **Options → Controls → Key Binds → LazyLoader**.
+All keys can be rebound in **Options → Controls → Key Binds → Lazy Loader**.
 
 | Action | Default Key |
 | :--- | :--- |
 | **Quick Toggle Language** | `F8` |
-| **Open LazyLoader Config** | *Unbound* |
+| **Open Lazy Loader Config** | *Unbound* |
 | **Pin / Unpin Language** | Right-click row or click `★` |
 
 ---
 
 ## Performance
 
-| Action | Vanilla | LazyLoader |
+| Action | Vanilla | Lazy Loader |
 | :--- | :--- | :--- |
 | **Switch Language** | `5–15 s` *(full reload)* | **`~15–50 ms`** *(language only)* |
 | **Close Packs Screen (no changes)** | Full resource reload | **`0 ms`** *(skipped)* |
@@ -88,9 +88,9 @@ All keys can be rebound in **Options → Controls → Key Binds → LazyLoader**
 Yes — every single feature has its own toggle in the in-game settings screen and in `config/lazyloader.json`.
 
 **Does it work on multiplayer servers?**
-Yes — LazyLoader is 100% client-side and works on any server.
+Yes — Lazy Loader is 100% client-side and works on any server.
 
-**Is LazyLoader free and open-source?**
+**Is Lazy Loader free and open-source?**
 Yes — licensed under **MIT**.
 
 **Where do I report a bug?**

@@ -2,7 +2,7 @@
   "schemaVersion": 1,
   "id": "lazyloader",
   "version": "${version}",
-  "name": "LazyLoader",
+  "name": "Lazy Loader",
   "description": "Instant language switching, pinned languages, quick toggle hotkey, drag-and-drop resource packs & servers, smart pack reload, skip incompatible pack warnings, and 1-click resource pack presets.",
   "authors": [
     "AnarchByte0"

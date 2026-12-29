@@ -1,7 +1,7 @@
 {
-  "key.category.lazyloader.general": "LazyLoader",
+  "key.category.lazyloader.general": "Lazy Loader",
   "key.lazyloader.quick_language_toggle": "Швидке перемикання мови",
-  "key.lazyloader.open_config": "Відкрити налаштування LazyLoader",
+  "key.lazyloader.open_config": "Відкрити налаштування Lazy Loader",
 
   "lazyloader.toast.lang_switched": "Мова: %s (%s мс)",
 
@@ -12,7 +12,7 @@
   "lazyloader.presets.apply": "Застосувати",
   "lazyloader.presets.empty": "Ще немає збережених пресетів. Збережіть поточний набір вище.",
 
-  "lazyloader.config.title": "Налаштування LazyLoader",
+  "lazyloader.config.title": "Налаштування Lazy Loader",
   "lazyloader.config.instant_language_reload": "Миттєва зміна мови",
   "lazyloader.config.pinned_languages": "Закріплені мови",
   "lazyloader.config.quick_toggle": "Хоткей 2 мов",

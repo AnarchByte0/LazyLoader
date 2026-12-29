@@ -99,7 +99,7 @@ def main():
             f"/project/{project_id}",
             token,
             {
-                "title": "LazyLoader",
+                "title": "Lazy Loader",
                 "body": readme,
                 "description": "Instant language switching, pinned languages, quick toggle hotkey, drag-and-drop packs & servers, smart pack reload, skip warnings & presets.",
                 "donation_urls": [
@@ -141,7 +141,7 @@ def main():
         elif release_tag:
             changelog = f"Release {release_tag} ({loader.title()}) for Minecraft {mc_ver}.\n\nSee GitHub Release for details: https://github.com/AnarchByte0/LazyLoader/releases/tag/{release_tag}"
         else:
-            changelog = f"LazyLoader {mod_ver} ({loader.title()}) for Minecraft {mc_ver}."
+            changelog = f"Lazy Loader {mod_ver} ({loader.title()}) for Minecraft {mc_ver}."
 
         deps = (
             []
@@ -151,7 +151,7 @@ def main():
                 {"project_id": "mOgUt4GM", "dependency_type": "optional"},
             ]
         )
-        display_name = f"LazyLoader {mod_ver} [{loader.title()}] (MC {mc_ver})"
+        display_name = f"Lazy Loader {mod_ver} [{loader.title()}] (MC {mc_ver})"
 
         meta = {
             "project_id": project_id,

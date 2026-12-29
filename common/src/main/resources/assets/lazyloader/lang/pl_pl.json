@@ -1,7 +1,7 @@
 {
-  "key.category.lazyloader.general": "LazyLoader",
+  "key.category.lazyloader.general": "Lazy Loader",
   "key.lazyloader.quick_language_toggle": "Szybkie przełączanie języka",
-  "key.lazyloader.open_config": "Otwórz ustawienia LazyLoader",
+  "key.lazyloader.open_config": "Otwórz ustawienia Lazy Loader",
 
   "lazyloader.toast.lang_switched": "Język: %s (%s ms)",
 
@@ -12,7 +12,7 @@
   "lazyloader.presets.apply": "Zastosuj",
   "lazyloader.presets.empty": "Brak zapisanych presetów. Zapisz obecny zestaw powyżej.",
 
-  "lazyloader.config.title": "Ustawienia LazyLoader",
+  "lazyloader.config.title": "Ustawienia Lazy Loader",
   "lazyloader.config.instant_language_reload": "Natychmiastowy język",
   "lazyloader.config.pinned_languages": "Przypięte języki",
   "lazyloader.config.quick_toggle": "Skrót 2 języków",
