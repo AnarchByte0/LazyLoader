@@ -39,7 +39,7 @@
 
 ## Швидке встановлення
 
-Завантажуй актуальний реліз із **[GitHub Releases](https://github.com/AnarchByte0/LazyLoader/releases/latest)**.
+Завантажуй актуальний реліз на **[Modrinth](https://modrinth.com/project/lazyloader)** або **[GitHub Releases](https://github.com/AnarchByte0/LazyLoader/releases/latest)**.
 
 ### Fabric
 1. Встанови **Fabric Loader** і **Fabric API** під свою версію Minecraft.
