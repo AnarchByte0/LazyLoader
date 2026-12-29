@@ -150,13 +150,14 @@ def main():
             skipped += 1
             continue
 
+        loader_label = "NeoForge" if is_neoforge else "Fabric"
         game_versions = GAME_VERSIONS_MAP.get(mc_ver, [mc_ver])
         if changelog_override:
             changelog = changelog_override
         elif release_tag:
-            changelog = f"Release {release_tag} ({loader.title()}) for Minecraft {mc_ver}.\n\nSee GitHub Release for details: https://github.com/AnarchByte0/LazyLoader/releases/tag/{release_tag}"
+            changelog = f"Release {release_tag} ({loader_label}) for Minecraft {mc_ver}.\n\nSee GitHub Release for details: https://github.com/AnarchByte0/LazyLoader/releases/tag/{release_tag}"
         else:
-            changelog = f"Lazy Loader {mod_ver} ({loader.title()}) for Minecraft {mc_ver}."
+            changelog = f"Lazy Loader {mod_ver} ({loader_label}) for Minecraft {mc_ver}."
 
         deps = (
             []
@@ -166,7 +167,7 @@ def main():
                 {"project_id": "mOgUt4GM", "dependency_type": "optional"},
             ]
         )
-        display_name = f"Lazy Loader {mod_ver} [{loader.title()}] (MC {mc_ver})"
+        display_name = f"Lazy Loader {mod_ver} [{loader_label}] (MC {mc_ver})"
 
         meta = {
             "project_id": project_id,
